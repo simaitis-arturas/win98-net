@@ -1,0 +1,6 @@
+; Import names of the two USBD.SYS functions W98BT.SYS uses, exactly as Windows 98
+; USBD.SYS exports them (stdcall-decorated, like BTWUSB.SYS imports them).
+LIBRARY USBD.SYS
+EXPORTS
+USBD_CreateConfigurationRequestEx@8 == _USBD_CreateConfigurationRequestEx@8
+USBD_ParseConfigurationDescriptorEx@28 == _USBD_ParseConfigurationDescriptorEx@28

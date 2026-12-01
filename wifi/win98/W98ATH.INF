@@ -1,0 +1,60 @@
+; W98ATH.INF - the open Wi-Fi driver for the Atheros AR9285 on Windows 98 SE.
+;
+; VAIO98's Setup (VAIOSETUP.EXE) installs it. By hand, from Device Manager:
+; the wireless adapter, Properties, Driver, Update Driver, "Display a list
+; of all the drivers...", Have Disk, point at this folder. See README.md.
+;
+; Unofficial. Not made or supported by Atheros (Qualcomm) or Sony.
+
+[Version]
+Signature   = "$CHICAGO$"
+Class       = Net
+ClassGUID   = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider    = %Provider%
+DriverVer   = 12/01/2026,1.0.0.0
+
+[Manufacturer]
+%Provider% = Devices
+
+[Devices]
+%Desc% = W98ATH, PCI\VEN_168C&DEV_002B
+
+[W98ATH]
+AddReg    = W98ATH.reg
+CopyFiles = W98ATH.files
+
+[W98ATH.reg]
+HKR, Ndi,               DeviceID,         0, "PCI\VEN_168C&DEV_002B"
+HKR, Ndi,               MaxInstance,      0, "1"
+HKR, Ndi\Interfaces,    DefUpper,         0, "ndis3"
+HKR, Ndi\Interfaces,    DefLower,         0, "ethernet"
+HKR, Ndi\Interfaces,    UpperRange,       0, "ndis3"
+HKR, Ndi\Interfaces,    LowerRange,       0, "ethernet"
+HKR, Ndi\Install,       ndis3,            0, "W98ATH.ndis3"
+HKR, ,                  DevLoader,        0, "*ndis"
+HKR, ,                  DeviceVxDs,       0, "w98ath.sys"
+HKR, ,                  EnumPropPages,    0, "netdi.dll,EnumPropPages"
+HKR, NDIS,              LogDriverName,    0, "W98ATH"
+HKR, NDIS,              MajorNdisVersion, 1, 05
+HKR, NDIS,              MinorNdisVersion, 1, 00
+
+[W98ATH.ndis3]
+CopyFiles = W98ATH.files
+
+[W98ATH.files]
+w98ath.sys
+
+[SourceDisksNames]
+1 = %DiskName%,,
+
+[SourceDisksFiles]
+w98ath.sys = 1
+
+[DestinationDirs]
+DefaultDestDir = 11     ; C:\WINDOWS\SYSTEM
+W98ATH.files   = 11
+
+[Strings]
+Provider = "NET98"
+DiskName = "NET98 Wi-Fi driver"
+Desc     = "Atheros AR9285 Wi-Fi NET98"

@@ -1,0 +1,55 @@
+; W98BT.INF - W98BT.SYS, USB Bluetooth transport for Windows 98 SE
+; (used by BtTray / BTTEST.EXE). Installs on the whole USB device, so Windows
+; does not split it into interfaces with its composite-device driver.
+
+[Version]
+Signature="$CHICAGO$"
+Class=Bluetooth
+ClassGUID={e0cbf06c-cd8b-4647-bb8a-263b43f0f974}
+Provider=%PROVIDER%
+DriverVer=12/01/2026,1.0.0.0
+
+[ClassInstall]
+AddReg=Class.AddReg
+
+[Class.AddReg]
+HKR,,,,%CLASSNAME%
+
+[Manufacturer]
+%MFG%=Models
+
+[Models]
+%VAIO.Desc%=W98BT, USB\VID_044E&PID_3017
+; any other USB Bluetooth radio that is one device to Windows (class E0/01/01).
+; A radio Windows splits with its "Composite Device" driver has to be listed
+; by its own USB\VID_xxxx&PID_xxxx: BTSETUP.EXE adds that line itself.
+%USB.Desc%=W98BT, USB\CLASS_E0&SUBCLASS_01&PROT_01
+%USB.Desc%=W98BT, USB\DEVCLASS_E0&SUBCLASS_01&PROT_01
+
+[W98BT]
+CopyFiles=W98BT.Files
+AddReg=W98BT.AddReg
+
+[W98BT.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,W98BT.SYS
+
+[W98BT.Files]
+W98BT.SYS
+
+[DestinationDirs]
+W98BT.Files=10,System32\Drivers
+
+[SourceDisksNames]
+1=%DISK%,,
+
+[SourceDisksFiles]
+W98BT.SYS=1
+
+[Strings]
+PROVIDER="VAIO98 (unofficial)"
+MFG="Bluetooth radios"
+CLASSNAME="Bluetooth Radios"
+DISK="Bluetooth driver disk"
+VAIO.Desc="Broadcom BCM2046 Bluetooth Radio"
+USB.Desc="USB Bluetooth Radio"

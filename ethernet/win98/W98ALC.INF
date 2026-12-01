@@ -1,0 +1,61 @@
+; W98ALC.INF - the open Ethernet driver for the Atheros AR8132 on Windows 98
+; SE (W98ALC.SYS, from FreeBSD's alc driver).
+;
+; VAIO98's Setup (VAIOSETUP.EXE) installs it. By hand, from Device Manager:
+; the Ethernet adapter, Properties, Driver, Update Driver, "Display a list
+; of all the drivers...", Have Disk, point at this folder. See README.md.
+;
+; Unofficial. Not made or supported by Atheros (Qualcomm) or Sony.
+
+[Version]
+Signature   = "$CHICAGO$"
+Class       = Net
+ClassGUID   = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider    = %Provider%
+DriverVer   = 12/01/2026,1.0.0.0
+
+[Manufacturer]
+%Provider% = Devices
+
+[Devices]
+%Desc% = W98ALC, PCI\VEN_1969&DEV_1062
+
+[W98ALC]
+AddReg    = W98ALC.reg
+CopyFiles = W98ALC.files
+
+[W98ALC.reg]
+HKR, Ndi,               DeviceID,         0, "PCI\VEN_1969&DEV_1062"
+HKR, Ndi,               MaxInstance,      0, "1"
+HKR, Ndi\Interfaces,    DefUpper,         0, "ndis3"
+HKR, Ndi\Interfaces,    DefLower,         0, "ethernet"
+HKR, Ndi\Interfaces,    UpperRange,       0, "ndis3"
+HKR, Ndi\Interfaces,    LowerRange,       0, "ethernet"
+HKR, Ndi\Install,       ndis3,            0, "W98ALC.ndis3"
+HKR, ,                  DevLoader,        0, "*ndis"
+HKR, ,                  DeviceVxDs,       0, "w98alc.sys"
+HKR, ,                  EnumPropPages,    0, "netdi.dll,EnumPropPages"
+HKR, NDIS,              LogDriverName,    0, "W98ALC"
+HKR, NDIS,              MajorNdisVersion, 1, 05
+HKR, NDIS,              MinorNdisVersion, 1, 00
+
+[W98ALC.ndis3]
+CopyFiles = W98ALC.files
+
+[W98ALC.files]
+w98alc.sys
+
+[SourceDisksNames]
+1 = %DiskName%,,
+
+[SourceDisksFiles]
+w98alc.sys = 1
+
+[DestinationDirs]
+DefaultDestDir = 11     ; C:\WINDOWS\SYSTEM
+W98ALC.files   = 11
+
+[Strings]
+Provider = "NET98"
+DiskName = "win98-net open Ethernet driver"
+Desc     = "Atheros AR8132 Ethernet NET98"
