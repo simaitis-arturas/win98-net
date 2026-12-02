@@ -1,6 +1,6 @@
 ; W98ATH.INF - the open Wi-Fi driver for the Atheros AR9285 on Windows 98 SE.
 ;
-; VAIO98's Setup (VAIOSETUP.EXE) installs it. By hand, from Device Manager:
+; WIN98PC's Setup (SETUP.EXE) installs it. By hand, from Device Manager:
 ; the wireless adapter, Properties, Driver, Update Driver, "Display a list
 ; of all the drivers...", Have Disk, point at this folder. See README.md.
 ;

@@ -3,12 +3,12 @@
 An Ethernet driver for the Atheros AR8132 (PCI 1969:1062, the "L2C" Fast
 Ethernet chip) on Windows 98 SE, made from FreeBSD's `alc` driver, to
 replace `L1C98.SYS`: Atheros' closed Windows XP driver with a shim under it,
-which earlier test builds of VAIO98 installed. The Atheros driver is
+which earlier test builds of WIN98PC installed. The Atheros driver is
 Atheros' property and cannot be published; this driver can.
 
 **It passes its tests on a simulated card, and it has run on the VAIO: the
 port worked.** Nothing was measured there, and no report of its start
-(`ALCLOOK.TXT`) has come back yet. VAIO98's Setup, in the [win98-pc](https://github.com/simaitis-arturas/win98-pc)
+(`ALCLOOK.TXT`) has come back yet. WIN98PC's Setup, in the [win98-pc](https://github.com/simaitis-arturas/win98-pc)
 repository, installs it.
 
 ## Where the code comes from

@@ -27,7 +27,7 @@ Ubuntu as in `.github/workflows/build.yml`).
 
 ## What is not here
 
-`VAIOSETUP.EXE`, which installs all this on a VAIO, is in the
+`SETUP.EXE`, which installs all this on the computer, is in the
 [win98-pc](https://github.com/simaitis-arturas/win98-pc) repository, which keeps the built drivers and the two
 tray programs from here (`machines/<model>/win98-net/`). No vendor file is in
 this repository, and none may be added.
