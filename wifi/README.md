@@ -2,10 +2,10 @@
 
 A Wi-Fi driver for the Atheros AR9285 (PCI 168C:002B) on Windows 98 SE, made
 from FreeBSD's driver. It replaced `ATHW.SYS`, Atheros' closed Windows XP
-driver with a shim under it, which earlier test builds of VAIO98 installed.
+driver with a shim under it, which earlier test builds of WIN98PC installed.
 `ATHW.SYS` is Atheros' property and cannot be published; this driver can.
 
-VAIO98's Setup, in the [win98-pc](https://github.com/simaitis-arturas/win98-pc) repository, installs it.
+WIN98PC's Setup, in the [win98-pc](https://github.com/simaitis-arturas/win98-pc) repository, installs it.
 
 ## Where the code comes from
 
@@ -85,7 +85,7 @@ one ran on the VAIO. It is in the history (`drv/ath.c`, `drv/sta.c`,
 | The Wi-Fi driver | `ATHW.SYS` today; `W98ATH.SYS` here | Being a station: scanning, joining and leaving an access point, noticing it is gone, Ethernet frames to Wi-Fi frames and back, the transmit rate, loading the keys it is given into the chip. Decides nothing about which network or password |
 | The chip layer | inside the driver (`freebsd/`, the HAL) | The AR9285 itself: registers, reset, calibration, the EEPROM, the key table, the ciphers |
 | Windows | NDIS, TCP/IP | Loads the driver, gives it its interrupt and memory; everything above Ethernet |
-| Setup | `VAIOSETUP.EXE` | Puts the files on the computer and lets Windows install the driver. Not involved once things run |
+| Setup | `SETUP.EXE` | Puts the files on the computer and lets Windows install the driver. Not involved once things run |
 
 The line between Network Tray and the driver is the set of 802.11 requests
 of Windows XP (scan, list, network name, security mode, add key). This
@@ -268,7 +268,7 @@ of the two is installed at a time. Network Tray stays as it is.
         Power:  0 sleeps, 0 wakes, 0 recoveries
 
 5. Exit Network Tray and start it as
-   `"C:\Program Files\VAIO98\NETTRAY.EXE" /debug /log`, then use it as
+   `"C:\Program Files\WIN98PC\NETTRAY.EXE" /debug /log`, then use it as
    always: look at the list of networks, connect. Its `NETTRAY.LOG` says how
    many networks the scan found, how the connection went and the driver's
    counters.
@@ -325,7 +325,7 @@ brought over, and what is in the code but not in use.
 Not planned: mesh, bridging (WDS, TDMA), Atheros "Super G", the GCMP
 cipher (the AR9285 cannot do it), FreeBSD's debugging and capture tools.
 
-The Windows 98 lessons from the shims that earlier VAIO98 test builds had
+The Windows 98 lessons from the shims that earlier WIN98PC test builds had
 for the two Atheros drivers are used here: NDIS version 5.0 exactly, Send and TransferData present, Unicode
 strings, no error log, no `NdisMSleep`, no `.bss` section, Windows 98's own
 packet and buffer layout, received packets through the miniport block, a

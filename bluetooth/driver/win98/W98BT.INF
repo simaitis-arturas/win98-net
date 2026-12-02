@@ -47,7 +47,7 @@ W98BT.Files=10,System32\Drivers
 W98BT.SYS=1
 
 [Strings]
-PROVIDER="VAIO98 (unofficial)"
+PROVIDER="WIN98PC (unofficial)"
 MFG="Bluetooth radios"
 CLASSNAME="Bluetooth Radios"
 DISK="Bluetooth driver disk"
